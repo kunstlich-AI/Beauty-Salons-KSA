@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام نمو الصالون — منظومة التسويق المتكاملة</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Arabic:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:     #F2EDE5;
+    --bg2:    #E9E2D7;
+    --bg3:    #DDD5C8;
+    --ink:    #1A1612;
+    --ink2:   #3A332C;
+    --muted:  #7A6E62;
+    --gold:   #A0733E;
+    --gold-l: #C49A62;
+    --gold-ll:#E8C98A;
+    --red:    #8B2230;
+    --white:  #FAF8F5;
+    --line:   rgba(26,22,18,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 400;
+    line-height: 1.8;
+    direction: rtl;
+    overflow-x: hidden;
+  }
+
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: multiply;
+  }
+
+  h1, h2, h3, .serif { font-family: 'Noto Serif Arabic', serif; }
+  em { font-style: normal; color: var(--gold); }
+
+  /* SCARCITY BAR */
+  .scarcity {
+    background: var(--red);
+    color: #FAF8F5;
+    text-align: center;
+    padding: 14px 24px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    position: relative;
+    z-index: 10;
+  }
+  .scarcity strong { font-weight: 800; }
+
+  .top-rule {
+    height: 3px;
+    background: linear-gradient(90deg, var(--red) 0%, var(--gold) 50%, var(--bg3) 100%);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0 80px;
+  }
+  .hero::before {
+    content: '✦';
+    position: absolute;
+    bottom: -80px;
+    left: -40px;
+    font-size: 500px;
+    color: rgba(160,115,62,0.04);
+    font-family: serif;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 48px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 36px;
+    animation: reveal 1s ease both;
+  }
+  .hero-eyebrow span {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+  }
+  .eyebrow-line { width: 48px; height: 1px; background: var(--gold); }
+
+  .hero h1 {
+    font-size: clamp(52px, 8vw, 100px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+    animation: reveal 1s 0.1s ease both;
+  }
+
+  .hero-desc {
+    font-size: 18px;
+    color: var(--ink2);
+    max-width: 700px;
+    line-height: 2.1;
+    margin-bottom: 52px;
+    animation: reveal 1s 0.2s ease both;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 28px 0;
+  }
+  .hero-desc strong { color: var(--ink); font-weight: 700; }
+
+  /* H-RULE */
+  .h-rule {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .h-rule-line { flex: 1; height: 1px; background: var(--line); }
+  .h-rule-mark { color: var(--gold); font-size: 13px; letter-spacing: 0.18em; font-family: 'Tajawal'; font-weight: 700; white-space: nowrap; }
+
+  /* WRAPPER */
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 48px; }
+
+  /* SEC TAG */
+  .sec-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+  .sec-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); display: block; }
+
+  h2 {
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+
+  .lead {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 2;
+    margin-bottom: 56px;
+  }
+
+  /* CTA BUTTON */
+  .cta-btn {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--white);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 22px 52px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .cta-btn::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: inset 0.3s;
+    pointer-events: none;
+  }
+  .cta-btn:hover { background: var(--gold); transform: translateY(-2px); box-shadow: 0 16px 48px rgba(160,115,62,0.25); }
+  .cta-btn:hover::after { inset: 6px; }
+  .cta-sub { font-size: 13px; color: var(--muted); margin-top: 14px; }
+
+  /* PAIN SECTION */
+  .pain-section { padding: 100px 0; }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--line);
+    margin-top: 56px;
+  }
+
+  .pain-card {
+    padding: 40px 28px;
+    border-left: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .pain-card:last-child { border-left: none; }
+  .pain-card:hover { background: var(--white); }
+  .pain-num {
+    font-family: 'Noto Serif Arabic', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .pain-card p { font-size: 13px; color: var(--muted); line-height: 1.8; }
+  .pain-card p strong { color: var(--ink2); font-weight: 600; }
+  .pain-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0; left: 0;
+    height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease;
+  }
+  .pain-card:hover::after { transform: scaleX(1); }
+
+  /* MODULES */
+  .modules-section { padding: 100px 0; background: var(--white); }
+
+  .modules-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 56px;
+    border: 1px solid var(--line);
+  }
+
+  .module-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 220px;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.3s;
+    overflow: hidden;
+  }
+  .module-row:last-child { border-bottom: none; }
+  .module-row:hover { background: var(--bg); }
+
+  .module-num {
+    font-family: 'Noto Serif Arabic', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: rgba(160,115,62,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid var(--line);
+    padding: 32px 12px;
+    transition: color 0.3s;
+    line-height: 1;
+  }
+  .module-row:hover .module-num { color: rgba(160,115,62,0.4); }
+
+  .module-body { padding: 36px 40px; border-left: 1px solid var(--line); }
+
+  .module-tag {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .module-body h3 {
+    font-family: 'Noto Serif Arabic', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .module-body p { font-size: 14px; color: var(--muted); line-height: 1.85; max-width: 520px; }
+  .module-body p strong { color: var(--ink2); font-weight: 600; }
+
+  .module-aside {
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .module-value-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .module-value-text { font-family: 'Noto Serif Arabic', serif; font-size: 15px; font-weight: 700; color: var(--gold); line-height: 1.4; }
+  .module-row.new .module-tag { color: #4D8A6A; }
+
+  /* ROI */
+  .roi-section { padding: 100px 0; }
+
+  .roi-inner {
+    background: var(--ink);
+    padding: 72px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .roi-inner::before {
+    content: '';
+    position: absolute; top: 0; right: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-ll), var(--gold));
+  }
+  .roi-inner::after {
+    content: '"';
+    position: absolute; bottom: -60px; left: 20px;
+    font-family: serif; font-size: 320px;
+    color: rgba(160,115,62,0.05); line-height: 1; pointer-events: none;
+  }
+  .roi-inner .sec-tag { color: var(--gold-l); }
+  .roi-inner .sec-tag::before { background: var(--gold-l); }
+  .roi-inner h2 { color: var(--white); }
+
+  .roi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 56px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .roi-item {
+    padding: 40px 28px 32px;
+    border-left: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .roi-item:last-child { border-left: none; }
+  .roi-number {
+    font-family: 'Noto Serif Arabic', serif;
+    font-size: 54px; font-weight: 900;
+    color: var(--gold-l); line-height: 1; margin-bottom: 16px; display: block;
+  }
+  .roi-label { font-size: 13px; color: rgba(250,248,245,0.5); line-height: 1.7; }
+  .roi-item::after {
+    content: ''; position: absolute; bottom: 0; right: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .roi-item:hover::after { opacity: 1; }
+
+  /* BONUSES */
+  .bonuses-section { padding: 100px 0; background: var(--white); }
+
+  .bonuses-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 56px;
+  }
+  .bonus-card {
+    background: var(--bg);
+    padding: 40px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-top: 2px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .bonus-card:hover { border-color: var(--gold); background: var(--white); }
+  .bonus-num { font-size: 10px; letter-spacing: 0.2em; color: var(--gold); font-weight: 700; }
+  .bonus-card h4 {
+    font-family: 'Noto Serif Arabic', serif;
+    font-size: 20px; font-weight: 700; line-height: 1.3; color: var(--ink);
+  }
+  .bonus-card p { font-size: 14px; color: var(--muted); line-height: 1.85; flex: 1; }
+  .bonus-val {
+    font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 0.04em;
+    border-top: 1px solid var(--line); padding-top: 16px; margin-top: 4px;
+  }
+  .bonus-icon { font-size: 32px; }
+
+  /* MID CTA BLOCK */
+  .mid-cta {
+    padding: 80px 0;
+    background: var(--ink);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .mid-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(160,115,62,0.08) 0%, transparent 70%);
+  }
+  .mid-cta h2 { color: var(--white); font-size: clamp(32px, 4vw, 52px); margin-bottom: 16px; position: relative; z-index: 1; }
+  .mid-cta p { color: rgba(250,248,245,0.5); font-size: 15px; max-width: 500px; margin: 0 auto 40px; position: relative; z-index: 1; line-height: 1.9; }
+  .mid-cta .cta-btn { position: relative; z-index: 1; background: var(--gold); color: var(--ink); font-size: 15px; padding: 22px 56px; }
+  .mid-cta .cta-btn:hover { background: var(--gold-ll); }
+  .mid-cta .cta-sub { color: rgba(250,248,245,0.35); position: relative; z-index: 1; }
+
+  /* GUARANTEE */
+  .guarantee-section { padding: 100px 0; }
+
+  .guarantee {
+    border: 1px solid var(--line);
+    border-right: 4px solid var(--gold);
+    padding: 56px 52px;
+    background: var(--white);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .guarantee-icon { font-size: 52px; line-height: 1; }
+  .guarantee h3 {
+    font-family: 'Noto Serif Arabic', serif;
+    font-size: 28px; margin-bottom: 16px; font-weight: 700; color: var(--gold);
+  }
+  .guarantee p { font-size: 16px; color: var(--muted); line-height: 1.95; }
+  .guarantee p strong { color: var(--ink2); font-weight: 700; }
+
+  /* FAQ */
+  .faq-section { padding: 100px 0; background: var(--white); }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 56px;
+    border: 1px solid var(--line);
+  }
+  .faq-item { border-bottom: 1px solid var(--line); overflow: hidden; }
+  .faq-item:last-child { border-bottom: none; }
+
+  .faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 40px;
+    cursor: pointer;
+    transition: background 0.2s;
+    gap: 24px;
+  }
+  .faq-q:hover { background: var(--bg); }
+  .faq-q-text { font-family: 'Noto Serif Arabic', serif; font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+
+  .faq-arrow {
+    width: 32px; height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: var(--gold); flex-shrink: 0;
+    transition: transform 0.3s, background 0.3s;
+  }
+  .faq-item.open .faq-arrow { transform: rotate(45deg); background: var(--gold); color: var(--white); border-color: var(--gold); }
+
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.45s ease; }
+  .faq-item.open .faq-a { max-height: 320px; }
+
+  .faq-a-inner {
+    padding: 0 40px 32px;
+    font-size: 15px; color: var(--muted); line-height: 1.9;
+    border-top: 1px solid var(--line);
+    margin: 0 40px; padding-top: 24px;
+  }
+  .faq-a-inner strong { color: var(--ink2); font-weight: 600; }
+
+  /* FINAL CTA */
+  .final-cta {
+    padding: 120px 0;
+    text-align: center;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(160,115,62,0.1) 0%, transparent 70%);
+  }
+  .final-cta::after {
+    content: '✦';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 600px; color: rgba(160,115,62,0.025);
+    pointer-events: none; line-height: 1;
+  }
+  .final-cta .sec-tag { color: var(--gold-l); justify-content: center; margin-bottom: 32px; }
+  .final-cta .sec-tag::before { background: var(--gold-l); }
+  .final-cta h2 { color: var(--white); font-size: clamp(40px, 6vw, 72px); margin-bottom: 28px; position: relative; z-index: 1; }
+  .final-cta > .wrap > p { font-size: 16px; color: rgba(250,248,245,0.5); max-width: 520px; margin: 0 auto 52px; line-height: 2; position: relative; z-index: 1; }
+  .final-cta .cta-btn { background: var(--gold); color: var(--ink); position: relative; z-index: 1; font-size: 15px; padding: 24px 64px; }
+  .final-cta .cta-btn:hover { background: var(--gold-ll); color: var(--ink); }
+  .final-cta .cta-sub { color: rgba(250,248,245,0.4); position: relative; z-index: 1; margin-top: 20px; font-size: 14px; }
+
+  .module-value-mobile {
+    display: none;
+    margin-top: 16px;
+    padding: 10px 16px;
+    background: rgba(160,115,62,0.1);
+    border-right: 3px solid var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1.4;
+  }
+
+  /* ANIMATIONS */
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero-inner { padding: 0 24px; }
+    .pain-grid { grid-template-columns: 1fr 1fr; }
+    .module-row { grid-template-columns: 60px 1fr; }
+    .module-aside { display: none; }
+    .module-value-mobile { display: block; }
+    .roi-grid { grid-template-columns: 1fr 1fr; border-top: none; }
+    .roi-item { border-left: none; border-top: 1px solid rgba(255,255,255,0.08); }
+    .bonuses-grid { grid-template-columns: 1fr; }
+    .guarantee { grid-template-columns: 1fr; gap: 24px; padding: 40px 28px; }
+    .wrap { padding: 0 24px; }
+    .roi-inner { padding: 48px 28px; }
+    .faq-q { padding: 24px; }
+    .faq-a-inner { margin: 0 24px; }
+  }
+  @media (max-width: 480px) {
+    .pain-grid { grid-template-columns: 1fr; }
+    .roi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP RULE -->
+<div class="top-rule"></div>
+
+<!-- SCARCITY BAR -->
+<div class="scarcity">
+  ⚠ &nbsp;<strong>فرصة حصرية لكل منطقة:</strong> صالون واحد بس لكل منطقة — لما منافسك يحجزها، تنسكر عليك للأبد.
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span>نظام نمو الصالون™</span>
+      <div class="eyebrow-line"></div>
+    </div>
+
+    <h1>صالونك.<br>على <em>الطيار الآلي.</em><br>محجوز<br>دائمًا.</h1>
+
+    <p class="hero-desc">
+      منظومة إعادة الاستهداف والتسويق الشفهي المتكاملة لتنمية الإيرادات. مصممة حصرا لصالونات التجميل الراقية في المملكة 🇸🇦
+    </p>
+
+    <a class="cta-btn" href="https://wa.me/message/PFESZW76ZOPUG1" target="_blank" rel="noopener">احجز منطقتك الآن ←</a>
+  </div>
+</section>
+
+<!-- H-RULE -->
+<div style="border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="h-rule" style="padding:18px 48px; max-width:1000px; margin:0 auto;">
+    <div class="h-rule-line"></div>
+    <span class="h-rule-mark">✦ المشكلة الحقيقية ✦</span>
+    <div class="h-rule-line"></div>
+  </div>
+</div>
+
+<!-- ═══ PAIN SECTION ═══ -->
+<div class="pain-section">
+  <div class="wrap">
+    <div class="sec-tag">وين تخسر</div>
+    <h2>الكرسي يقعد فاضي.<br><em>مو لأنك مو محترف.</em></h2>
+    <p class="lead">بس لأن ما في نظام يخليه ممتلي. أغلب الصالونات تخسر ما بين ٤٠-٦٠٪ من عملاءها بهدوء — ما في متابعة، ما في تذكيرات، ما في شي يرجّعهم. هذي مو مشكلة موهبة. هذي مشكلة غياب المنظومة.</p>
+
+    <div class="pain-grid">
+      <div class="pain-card">
+        <span class="pain-num">67٪</span>
+        <p>من العملاء <strong>ما يرجعون يحجزون</strong> لأن الصالون ما تواصل معهم — مو لأن الخدمة ما عجبتهم.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-num">+3,000<br><span style="font-size:26px;">ريال</span></span>
+        <p>متوسط القيمة السنوية للعميل الراجع اللي صالونك <strong>يخسره بصمت</strong> كل يوم.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-num">3x</span>
+        <p>أغلى بثلاث مرات تجيب عميل جديد مقارنة <strong>بما ترجّع</strong> عميل يحب خدمتك أصلاً.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-num">80٪</span>
+        <p>من الناس يثقون بالتقييمات الإلكترونية مثل كلام أصحابهم — ومع ذلك <strong>قليل من الصالونات تطلبها.</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- H-RULE -->
+<div style="border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="h-rule" style="padding:18px 48px; max-width:1000px; margin:0 auto;">
+    <div class="h-rule-line"></div>
+    <span class="h-rule-mark">✦ وش ستاخذ ✦</span>
+    <div class="h-rule-line"></div>
+  </div>
+</div>
+
+<!-- ═══ MODULES ═══ -->
+<div class="modules-section">
+  <div class="wrap">
+    <div class="sec-tag">المنظومة الكاملة</div>
+    <h2>٨ محركات إيرادات.<br><em>تشتغل ٢٤ ساعة طوال أسبوع.</em></h2>
+    <p class="lead">كل محرك يشتغل مع الآخر في منظومة واحدة متكاملة. ما تحتاج تتعلم تطبيقات. ما تحتاج تدرّب موظفين. نحن نجهّز كل شي — جاهز بالكامل من البداية.</p>
+
+    <div class="modules-list">
+
+      <div class="module-row">
+        <div class="module-num">01</div>
+        <div class="module-body">
+          <span class="module-tag">اقضِ على الغياب</span>
+          <h3>التذكير الذكي وإعادة الجدولة</h3>
+          <p>تذكيرات آلية متعددة المراحل تنبعث عبر واتساب في الأوقات الأنسب. اللي يعتذر يتعرض عليه إعادة حجز فوري — كرسيك يبقى مليان لا فاضي.</p>
+          <div class="module-value-mobile">الأثر — انخفاض الغياب ٧٠٪ في المتوسط</div>
+        </div>
+        <div class="module-aside">
+          <span class="module-value-label">الأثر</span>
+          <span class="module-value-text">انخفاض الغياب ٧٠٪ في المتوسط</span>
+        </div>
+      </div>
+
+      <div class="module-row">
+        <div class="module-num">02</div>
+        <div class="module-body">
+          <span class="module-tag">خلّي التقويم ممتلي</span>
+          <h3>آلة إعادة الحجز الآلية</h3>
+          <p>متابعات ذكية حسب مدة غياب العميل (٦٠، ٩٠، ١٨٠+ يوم)، ودعوات حجز بمناسبة أعياد الميلاد. العملاء اللي كانوا ينسون صالونك يجيهم تذكير بالضبط في اللحظة الصح.</p>
+          <div class="module-value-mobile">الأثر — +١٢ إلى ٢٠ حجزاً إضافياً شهرياً</div>
+        </div>
+        <div class="module-aside">
+          <span class="module-value-label">الأثر</span>
+          <span class="module-value-text">+١٢ إلى ٢٠ حجزاً إضافياً شهرياً</span>
+        </div>
+      </div>
+
+      <div class="module-row">
+        <div class="module-num">03</div>
+        <div class="module-body">
+          <span class="module-tag">ابنِ سمعتك</span>
+          <h3>معزّز تقييمات جوجل</h3>
+          <p>بعد كل موعد، النظام يشجع العملاء السعيدين وهم في قمة رضاهم و<strong>يوجّههم يحطون تقييم خمس نجوم</strong> بنقرة وحدة. التجارب السلبية تنوصلك أنت أول، سرّاً.</p>
+          <div class="module-value-mobile">الأثر — تسارع ٣x في معدل التقييمات</div>
+        </div>
+        <div class="module-aside">
+          <span class="module-value-label">الأثر</span>
+          <span class="module-value-text">تسارع ٣x في معدل التقييمات</span>
+        </div>
+      </div>
+
+      <div class="module-row">
+        <div class="module-num">04</div>
+        <div class="module-body">
+          <span class="module-tag">صحّي النايمين</span>
+          <h3>حملات إعادة إستهداف العملاء</h3>
+          <p>بدل ما تبقى قائمة العملاء القديمة نائمة، نعيد استهدافهم بعروض موسمية وشخصية تحفّزهم على العودة الآن — وتحول بيانات قديمة إلى حجوزات فورية.</p>
+          <div class="module-value-mobile">الأثر المعتاد — ٧,٥٠٠ – ٣٠,٠٠٠ ريال في الحملة الأولى</div>
+        </div>
+        <div class="module-aside">
+          <span class="module-value-label">الأثر المعتاد</span>
+          <span class="module-value-text">٧,٥٠٠ – ٣٠,٠٠٠ ريال في الحملة الأولى</span>
+        </div>
+      </div>
+
+      <div class="module-row">
+        <div class="module-num">05</div>
+        <div class="module-body">
+          <span class="module-tag">ما تفوّت أي عميل</span>
+          <h3>أتمتة الحجز عبر الرسائل</h3>
+          <p>كل رسالة على إنستغرام وسناب وفيسبوك وكل استفسار يتلقّط ويتأهّل ويتحوّل لموعد محجوز لحاله، حتى الساعة ٢ الفجر. <strong>ما راح تخسر عميل لمنافسك لأنك كنت مشغول في الشغل.</strong></p>
+          <div class="module-value-mobile">القيمة — ~11,250 ريال/سنة من الحجوزات المستردة</div>
+        </div>
+        <div class="module-aside">
+          <span class="module-value-label">القيمة</span>
+          <span class="module-value-text">~11,250 ريال/سنة من الحجوزات المستردة</span>
+        </div>
+      </div>
+
+      <div class="module-row">
+        <div class="module-num">06</div>
+        <div class="module-body">
+          <span class="module-tag">اصنع معجبين حقيقيين</span>
+          <h3>برنامج الولاء التسويقي</h3>
+          <p>نظام ولاء آلي بمستويات برونز وفضي وذهبي. العملاء <strong>ياخذون مكافآت على الرجوع والإحالة وزيادة الصرف</strong> — كل شي يتتبّع وينبعث لحاله.</p>
+          <div class="module-value-mobile">الأثر — رفع قيمة العميل مدى الحياة ٣٥-٦٠٪</div>
+        </div>
+        <div class="module-aside">
+          <span class="module-value-label">الأثر</span>
+          <span class="module-value-text">رفع قيمة العميل مدى الحياة ٣٥-٦٠٪</span>
+        </div>
+      </div>
+
+      <div class="module-row new">
+        <div class="module-num">07</div>
+        <div class="module-body">
+          <span class="module-tag" style="color:#4D8A6A;">إعلانات مجانية</span>
+          <h3>محرك الإحالات الآلي</h3>
+          <p>العملاء السعيدين يتحمّسون تلقائياً — وهم في ذروة رضاهم — يحيلون صديق بكوبون تتبّع خاص فيهم. <strong>المكافآت تتفعّل لحالها لما المُحال يحجز.</strong> عملاءك يصيرون أفضل مسوّقيك.</p>
+          <div class="module-value-mobile">الأثر — كل محيل نشط = ٢-٤ عملاء جدد سنوياً</div>
+        </div>
+        <div class="module-aside">
+          <span class="module-value-label">الأثر</span>
+          <span class="module-value-text">كل محيل نشط = ٢-٤ عملاء جدد سنوياً</span>
+        </div>
+      </div>
+
+      <div class="module-row new">
+        <div class="module-num">08</div>
+        <div class="module-body">
+          <span class="module-tag" style="color:#4D8A6A;">اعرف أرقامك</span>
+          <h3>لوحة متابعة الإيرادات الشهرية</h3>
+          <p>تقرير شهري واضح ومرتّب يجيك على جوالك يبيّن الحجوزات المستردة والتقييمات وحملاتك والإيرادات اللي نظامنا سبّبها. <strong>تشوف بالضبط كيف النظام يموّل نفسه — كل شهر.</strong></p>
+          <div class="module-value-mobile">النتيجة — رؤية كاملة. بدون تخمينات.</div>
+        </div>
+        <div class="module-aside">
+          <span class="module-value-label">النتيجة</span>
+          <span class="module-value-text">رؤية كاملة. بدون تخمينات.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ROI SECTION ═══ -->
+<div class="roi-section">
+  <div class="wrap">
+    <div class="roi-inner">
+      <div class="sec-tag">أرقام محافظة</div>
+      <h2>وش يسوّيه النظام فعلاً<br><em>لإيراداتك</em></h2>
+      <p style="font-size:13px; color:rgba(250,248,245,0.38); margin-top:4px;">بناءً على متوسطات عملاء الصالونات. نتائجك ممكن تختلف.</p>
+
+      <div class="roi-grid">
+        <div class="roi-item">
+          <span class="roi-number">+18</span>
+          <p class="roi-label">حجزاً إضافياً مستردّاً شهرياً من إعادة التنشيط لوحدها</p>
+        </div>
+        <div class="roi-item">
+          <span class="roi-number">70٪</span>
+          <p class="roi-label">انخفاض في حالات الغياب، يوفّر ساعات من الدخل الضايع كل أسبوع</p>
+        </div>
+        <div class="roi-item">
+          <span class="roi-number">4.9★</span>
+          <p class="roi-label">متوسط تقييم جوجل بعد ٩٠ يوم من تشغيل معزّز التقييمات</p>
+        </div>
+        <div class="roi-item">
+          <span class="roi-number">15–30٪</span>
+          <p class="roi-label">رفع في إجمالي الإيرادات الشهرية خلال أول ٦٠ يوم</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- H-RULE -->
+<div style="border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="h-rule" style="padding:18px 48px; max-width:1000px; margin:0 auto;">
+    <div class="h-rule-line"></div>
+    <span class="h-rule-mark">✦ مكافآت للحجز السريع ✦</span>
+    <div class="h-rule-line"></div>
+  </div>
+</div>
+
+<!-- ═══ BONUSES ═══ -->
+<div class="bonuses-section">
+  <div class="wrap">
+    <div class="sec-tag">مكافآت حصرية</div>
+    <h2>احجز هالأسبوع.<br><em>خذها مجاناً.</em></h2>
+    <p class="lead">هذي مو أشياء ثانوية — هي الفرق بين نظام يشتغل جزئياً ونظام يسيطر على سوقك المحلي بالكامل.</p>
+
+    <div class="bonuses-grid">
+      <div class="bonus-card">
+        <div class="bonus-icon">🎯</div>
+        <span class="bonus-num">المكافأة #1</span>
+        <h4>أول حملة جاهزة ومنجزة لك</h4>
+        <p>نحن نكتب ونبني ونطلق أول حملة إعادة تنشيط عنك. نص إبداعي منّا. تنبعث خلال ٧ أيام من التهيئة. أغلب الصالونات ترجّع استثمارها كله من هذي الإرسالية الواحدة.</p>
+        <div class="bonus-val">القيمة: 1,875 ريال — مجاناً</div>
+      </div>
+
+      <div class="bonus-card">
+        <div class="bonus-icon">🗺️</div>
+        <span class="bonus-num">المكافأة #2</span>
+        <h4>تدقيق المنافسين المحليين</h4>
+        <p>ندقّق في الحضور الرقمي لأفضل ٥ منافسين محليين عندك على جوجل، وتقييماتهم، وتجربة حجزهم، ونبيّن لك بالضبط وين تقدر تتفوّق عليهم خلال ٩٠ يوم.</p>
+        <div class="bonus-val">القيمة: 1,125 ريال — مجاناً</div>
+      </div>
+
+      <div class="bonus-card">
+        <div class="bonus-icon">📱</div>
+        <span class="bonus-num">المكافأة #3</span>
+        <h4>قوالب ردود التقييمات المخصصة</h4>
+        <p>٢٠ قالب رد مكتوب باحترافية يعكس هوية صالونك على تقييمات جوجل — إيجابية وسلبية. احمِ سمعتك وتبيّن كصالون راقٍ على الإنترنت.</p>
+        <div class="bonus-val">القيمة: 750 ريال — مجاناً</div>
+      </div>
+
+      <div class="bonus-card">
+        <div class="bonus-icon">🔒</div>
+        <span class="bonus-num">المكافأة #4</span>
+        <h4>قفل المنطقة الحصري</h4>
+        <p>لحظة توقيعك، نسكّر منطقتك. ما يحصل أي صالون ثاني في محيطك على هذا النظام. منافسيك ما يقدرون يشترونه منّا. أبداً.</p>
+        <div class="bonus-val">القيمة: لا تُقدَّر بثمن — مجاناً مع الاشتراك</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MID CTA ═══ -->
+<div class="mid-cta">
+  <div class="wrap">
+    <h2>جاهز تعبّي<br><em>كرسيّك لحاله؟</em></h2>
+    <p>نظامنا يشتغل خلال ٧ أيام عمل — وأغلب الصالونات تشوف أول نتائج في أول ٧٢ ساعة.</p>
+    <a class="cta-btn" href="https://wa.me/message/PFESZW76ZOPUG1" target="_blank" rel="noopener">احجز منطقتك الآن ←</a>
+  </div>
+</div>
+
+<!-- ═══ GUARANTEE ═══ -->
+<div class="guarantee-section">
+  <div class="wrap">
+    <div class="guarantee">
+      <div class="guarantee-icon">🛡️</div>
+      <div>
+        <h3>ضمان "راح تشوفه يشتغل"</h3>
+        <p>ثقتنا في النظام كبيرة لدرجة إننا نقدّم <strong>وعد أداء لمدة ٣٠ يوم.</strong> لو ما قدرت بعد أول ٣٠ يوم تشوف النظام يشتغل بوضوح — حجوزات تتملى، تذكيرات تنبعث، تقييمات تتوارد — <strong>نرجع لك شهرك الأول كاملاً ونفترق على خير.</strong> ما في تعقيدات. ما في حروف صغيرة. إما ننجح مع بعض أو ما ننجح.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- H-RULE -->
+<div style="border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="h-rule" style="padding:18px 48px; max-width:1000px; margin:0 auto;">
+    <div class="h-rule-line"></div>
+    <span class="h-rule-mark">✦ أسئلة وأجوبة ✦</span>
+    <div class="h-rule-line"></div>
+  </div>
+</div>
+
+<!-- ═══ FAQ ═══ -->
+<div class="faq-section">
+  <div class="wrap">
+    <div class="sec-tag">يمكن تفكّر الحين...</div>
+    <h2>كل سؤال.<br><em>جواب صريح.</em></h2>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">"أنا ما أعرف التقنية. بالكاد أقدر أستخدم إنستغرام."</span>
+          <div class="faq-arrow">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">زين — ما تحتاج تعرف. <strong>نحن نبني كل شي عنك.</strong> أنت توافق، نحن ندير. أكثر شي تقني راح تسويه هو تقرأ تقريرك الشهري.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">"عندي أصلاً نظام حجز."</span>
+          <div class="faq-arrow">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">هذا مو نظام حجز. <strong>يشتغل فوق أي نظام تستخدمه الحين</strong> — Fresha أو Vagaro أو Square أو أي شي ثاني — ويتكفّل بكل التسويق والمتابعة اللي حوله.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">"إيش لو عملاءي تضايقوا من الرسائل الآلية؟"</span>
+          <div class="faq-arrow">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">رسائلنا مصمّمة بعناية تبيّن شخصية وطبيعية — مو آلية. <strong>كثير من العملاء يردّون وهم يظنّون إن في شخص حقيقي يكلّمهم.</strong> اللي ما يبي يوقف الاشتراك فوراً.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">"كم بياخذ وقت لين أشوف نتيجة؟"</span>
+          <div class="faq-arrow">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner"><strong>أغلب الصالونات تشوف أول مواعيد راجعة خلال ٧٢ ساعة</strong> من الإطلاق، من حملة إعادة التنشيط لوحدها. الأثر الكامل للنظام يظهر عادةً خلال ٣٠ يوم.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FINAL CTA ═══ -->
+<div class="final-cta">
+  <div class="wrap" style="position:relative; z-index:2;">
+    <div class="sec-tag">آخر كلمة</div>
+    <h2>منافسك<br><em>يقرأ هذا الحين.</em></h2>
+    <p>ما في إلا فرصة وحدة لكل منطقة. الصالون اللي يحجزها راح ياخذ ميزة تنافسية تتضاعف كل شهر. اللي يستنّى راح يشوف منافسه يجمع المزيد من التقييمات والحجوزات والعملاء الأوفياء — إلى الأبد.</p>
+    <a class="cta-btn" href="https://wa.me/message/PFESZW76ZOPUG1" target="_blank" rel="noopener">احجز منطقتك قبل فوات الأوان ←</a>
+  </div>
+</div>
+
+<script>
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+
+</body>
+</html>
