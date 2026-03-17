@@ -1193,7 +1193,8 @@
         </div>
       </div>
       <div class="cta-button-wrap">
-        <a href="https://kunstlich-ai.github.io/Beauty-Salons-KSA/" class="cta-button" target="_blank">
+        <a href="https://kunstlich-ai.github.io/Beauty-Salons-KSA/" class="cta-button" target="_blank"
+          onclick="fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:'cta_clicked',session_id:SESSION_ID,lead_id:LEAD_ID,cta_clicked:true,cta_timestamp:new Date().toISOString()})}).catch(()=>{})">
           أبي أشوف ايش ينقصنا
           <span class="cta-button-arrow">←</span>
         </a>
@@ -1214,6 +1215,13 @@
 
 <script>
   let currentStep = 1;
+
+  // ── SESSION ID — unique per page load, links calculator data to CTA click ──
+  let SESSION_ID = crypto.randomUUID();
+  const WEBHOOK_URL = 'https://hook.eu1.make.com/r8i6ib4e2a2lwdvqc802qcaligbkhozl';
+
+  // ── LEAD ID — read from ?lead= URL parameter (e.g. ?lead=5532) ──
+  const LEAD_ID = new URLSearchParams(window.location.search).get('lead') || 'unknown';
 
   // ── FORMAT ──
   function formatSAR(num) {
@@ -1401,11 +1409,40 @@
     currentStep = 6;
     updateStepIndicator();
 
+    // ── WEBHOOK 1: full data on "show me my numbers" ──
+    fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event: 'results_viewed',
+        session_id: SESSION_ID,
+        lead_id: LEAD_ID,
+        timestamp: new Date().toISOString(),
+        weekly_appointments: weeklyAppts,
+        avg_price_sar: avgPrice,
+        noshow_rate_pct: Math.round(noshowRate * 100),
+        total_clients: totalClients,
+        active_clients: activeClients,
+        years_open: yearsOpen,
+        has_system: hasSystem,
+        stylists: parseFloat(document.getElementById('stylists').value) || null,
+        total_annual_opportunity_sar: Math.round(totalAnnual),
+        total_60day_opportunity_sar: Math.round(total60),
+        monthly_noshow_loss_sar: Math.round(monthlyNoshowLoss),
+        lapsed_clients: lapsedClients,
+        dormant_ltv_sar: Math.round(dormantLTV),
+        daily_cost_sar: Math.round(dailyCost),
+        monthly_lift_pct: monthlyLift,
+        cta_clicked: false
+      })
+    }).catch(() => {}); // silent — never affects the user experience
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // ── RESET ──
   function resetCalculator() {
+    SESSION_ID = crypto.randomUUID(); // fresh ID — next calculation = new Airtable row
     document.getElementById('results').classList.remove('active');
     currentStep = 1;
     document.getElementById('step1').classList.add('active');
